@@ -1,5 +1,5 @@
 import pytest
-from numpy import allclose, array, arange, zeros
+from numpy import allclose, array, arange, zeros, ndarray
 
 from skdh.preprocessing.wear_detection import (
     AccelThresholdWearDetection,
@@ -18,6 +18,18 @@ class TestDETACH:
 
         # wear is only off by a little-bit from middle 3rd of data (120000 - 240000)
         assert allclose(res["wear"], array([[0, 119600], [240500, 360000]]))
+
+    @pytest.mark.xfail(reason="DETACH currently fails on data without any wear at all.")
+    def test_non_wear(self, dummy_non_wear_data):
+        time, accel, temperature, fs = dummy_non_wear_data
+
+        detach = DETACH()
+
+        res = detach.predict(time=time, accel=accel, temperature=temperature, fs=fs)
+
+        # wear should be empty
+        assert isinstance(res["wear"], ndarray)
+        assert res["wear"].size == 0
 
 
 class TestCountWearDetection:
