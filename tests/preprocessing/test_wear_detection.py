@@ -19,7 +19,6 @@ class TestDETACH:
         # wear is only off by a little-bit from middle 3rd of data (120000 - 240000)
         assert allclose(res["wear"], array([[0, 119600], [240500, 360000]]))
 
-    @pytest.mark.xfail(reason="DETACH currently fails on data without any wear at all.")
     def test_non_wear(self, dummy_non_wear_data):
         time, accel, temperature, fs = dummy_non_wear_data
 

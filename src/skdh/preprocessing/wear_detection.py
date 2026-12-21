@@ -347,7 +347,7 @@ class DETACH(BaseProcess):
         wear_stops *= wlen_ds
 
         # handle case where end is end of array
-        if isclose(wear_stops[-1], n_ax_under_sd_range_fwd.size * wlen_ds):
+        if len(wear_stops) and isclose(wear_stops[-1], n_ax_under_sd_range_fwd.size * wlen_ds):
             wear_stops[-1] = time.size - 1
 
         # create a single wear array, and put it back into the correct
