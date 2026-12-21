@@ -58,6 +58,22 @@ def dummy_imu_data():
 
 
 @fixture(scope="class")
+def dummy_non_wear_data():
+    rng = np.random.default_rng(42)
+    # make 2 hours of near-constant data emulating non-wear
+    fs = 50
+    t = np.arange(0, 7200, 1 / fs)
+
+    # acceleration is almost zero in all directions
+    acc = rng.normal(scale=0.001, size=(len(t), 3))
+
+    # temperature is a unit-root process starting from 21 degrees and changing very little
+    temp = 21 + rng.normal(scale=0.0001, size=len(t)).cumsum()
+
+    return t, acc, temp, fs
+
+
+@fixture(scope="class")
 def dummy_long_data():
     rng = np.random.default_rng(1357)
 
